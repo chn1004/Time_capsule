@@ -1,0 +1,54 @@
+{
+  "80778691-c075-4613-abd0-b9c7b8f1425d": {
+    "id": "80778691-c075-4613-abd0-b9c7b8f1425d",
+    "user_id": "49b9fbf3-3261-497a-948e-52e1b1251201",
+    "title": "Future Lock Test",
+    "message": "This is a test letter that should be locked until tomorrow.",
+    "file_metadata": null,
+    "folder_id": "",
+    "created_at": "2025-09-20T04:33:33.421838",
+    "updated_at": "2025-09-20T04:33:33.421845",
+    "views": 1,
+    "likes": 0,
+    "status": "active",
+    "is_locked": true,
+    "password_hash": null,
+    "lock_date": "2025-09-21",
+    "unlock_date": null,
+    "tags": [
+      "test",
+      "future",
+      "lock"
+    ],
+    "is_public": true,
+    "expiry_date": null,
+    "access_count": 1,
+    "last_accessed": "2025-09-20T04:33:35.469707"
+  },
+  "8b695ed9-b1fd-40e0-8c8f-1513282d691c": {
+    "id": "8b695ed9-b1fd-40e0-8c8f-1513282d691c",
+    "user_id": "46171a05-1033-4010-85d8-a9a2c2674dc0",
+    "title": "Past Unlock Test",
+    "message": "This letter should be locked because unlock date has passed.",
+    "file_metadata": null,
+    "folder_id": "",
+    "created_at": "2025-09-20T04:33:37.508130",
+    "updated_at": "2025-09-20T04:33:37.508135",
+    "views": 1,
+    "likes": 0,
+    "status": "active",
+    "is_locked": true,
+    "password_hash": null,
+    "lock_date": null,
+    "unlock_date": "2025-09-19",
+    "tags": [
+      "test",
+      "past",
+      "unlock"
+    ],
+    "is_public": true,
+    "expiry_date": null,
+    "access_count": 1,
+    "last_accessed": "2025-09-20T04:33:39.562089"
+  }
+}

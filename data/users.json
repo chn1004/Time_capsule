@@ -1,0 +1,110 @@
+{
+  "e7fcf8f2-aecc-4cc2-818f-5b6efe65d015": {
+    "id": "e7fcf8f2-aecc-4cc2-818f-5b6efe65d015",
+    "created_at": "2025-09-20T03:52:07.071293",
+    "last_active": "2025-09-20T03:52:07.071306",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "55707d69-5057-4f0c-a5ac-580e65c94873": {
+    "id": "55707d69-5057-4f0c-a5ac-580e65c94873",
+    "created_at": "2025-09-20T03:52:09.137156",
+    "last_active": "2025-09-20T03:52:09.137173",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "53a79d5d-53f5-463e-bd45-f92b2553c5cb": {
+    "id": "53a79d5d-53f5-463e-bd45-f92b2553c5cb",
+    "created_at": "2025-09-20T03:52:11.192349",
+    "last_active": "2025-09-20T03:52:11.192361",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "59bf08df-3040-4583-9a0a-f7f380296854": {
+    "id": "59bf08df-3040-4583-9a0a-f7f380296854",
+    "created_at": "2025-09-20T04:33:13.785383",
+    "last_active": "2025-09-20T04:33:13.785394",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "49b9fbf3-3261-497a-948e-52e1b1251201": {
+    "id": "49b9fbf3-3261-497a-948e-52e1b1251201",
+    "created_at": "2025-09-20T04:33:33.407502",
+    "last_active": "2025-09-20T04:33:33.421863",
+    "total_letters": 1,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "82cc5298-54a9-405c-9b84-5c52f094ca07": {
+    "id": "82cc5298-54a9-405c-9b84-5c52f094ca07",
+    "created_at": "2025-09-20T04:33:35.465980",
+    "last_active": "2025-09-20T04:33:35.465990",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "46171a05-1033-4010-85d8-a9a2c2674dc0": {
+    "id": "46171a05-1033-4010-85d8-a9a2c2674dc0",
+    "created_at": "2025-09-20T04:33:37.503401",
+    "last_active": "2025-09-20T04:33:37.508141",
+    "total_letters": 1,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "96e33855-b858-441e-b226-2f5e66d9d5e8": {
+    "id": "96e33855-b858-441e-b226-2f5e66d9d5e8",
+    "created_at": "2025-09-20T04:33:39.555053",
+    "last_active": "2025-09-20T04:33:39.555061",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  },
+  "a26fd9ec-7e3a-4e39-b399-9535f7034ef4": {
+    "id": "a26fd9ec-7e3a-4e39-b399-9535f7034ef4",
+    "created_at": "2025-09-20T04:33:41.596643",
+    "last_active": "2025-09-20T04:33:41.596649",
+    "total_letters": 0,
+    "folders": [],
+    "settings": {
+      "theme": "retro",
+      "notifications": true,
+      "privacy": "public"
+    }
+  }
+}

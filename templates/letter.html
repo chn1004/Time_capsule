@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter - Time Capsule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .letter-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .letter-content {
+      background: #fff7e0;
+      border: 2px solid #d1bfa7;
+      border-radius: 8px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .letter-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .action-btn {
+      background: #6b4226;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    
+    .action-btn:hover {
+      background: #8c5b3d;
+    }
+    
+    .action-btn.danger {
+      background: #dc3545;
+    }
+    
+    .action-btn.danger:hover {
+      background: #c82333;
+    }
+    
+    .lock-form {
+      background: #f9f5e8;
+      border: 2px solid #d1bfa7;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .form-group {
+      margin: 15px 0;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #d1bfa7;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    
+    .unlock-form {
+      background: #f0f8ff;
+      border: 2px solid #4a90e2;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .back-btn {
+      background: #6b4226;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="letter-container">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    
+    {% if letter.is_locked %}
+      <div class="unlock-form">
+        <h2>🔒 This letter is locked</h2>
+        <p>Enter the password to unlock this letter:</p>
+        <div class="form-group">
+          <input type="password" id="unlockPassword" placeholder="Enter password">
+        </div>
+        <button class="action-btn" onclick="unlockLetter()">Unlock Letter</button>
+        <div id="unlockMessage" style="margin-top: 10px;"></div>
+      </div>
+    {% endif %}
+    
+    <div class="letter-content" id="letterContent" {% if letter.is_locked %}style="display: none;"{% endif %}>
+      <h1>📜 Your Letter</h1>
+      
+      {% if letter.file_metadata %}
+        <div class="file-preview">
+          {% if letter.file_metadata.file_type == 'image' %}
+            <img src="/uploads/{{ letter.file_metadata.storage_path.split('/')[-1] }}" 
+                 style="max-width: 100%; height: auto; border-radius: 8px;" 
+                 alt="Attached image">
+          {% elif letter.file_metadata.file_type == 'video' %}
+            <video controls style="max-width: 100%; height: auto; border-radius: 8px;">
+              <source src="/uploads/{{ letter.file_metadata.storage_path.split('/')[-1] }}" 
+                      type="video/{{ letter.file_metadata.original_filename.split('.')[-1] }}">
+              Your browser does not support the video tag.
+            </video>
+          {% else %}
+            <p><strong>Attached file:</strong> 
+               <a href="/uploads/{{ letter.file_metadata.storage_path.split('/')[-1] }}" target="_blank">
+                 {{ letter.file_metadata.original_filename }}
+               </a>
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+      
+      <div style="margin: 20px 0; line-height: 1.6; font-size: 1.1rem;">
+        {{ letter.message }}
+      </div>
+      
+      <div class="letter-meta" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #d1bfa7;">
+        <p><strong>Created:</strong> {{ letter.created_at[:19].replace('T', ' ') }}</p>
+        <p><strong>Views:</strong> {{ letter.views or 0 }}</p>
+        <p><strong>Status:</strong> 
+          {% if letter.is_locked %}
+            🔒 Locked
+            {% if letter.lock_date or letter.unlock_date %}
+              <span style="color: #ffc107; font-weight: bold;">(Date-based)</span>
+            {% endif %}
+          {% else %}
+            🔓 Unlocked
+          {% endif %}
+        </p>
+        
+        {% if letter.lock_date or letter.unlock_date %}
+          <div id="date-status-{{ letter.id }}" style="margin-top: 10px; padding: 10px; background: #fff7e0; border-radius: 6px; border-left: 4px solid #ffc107;">
+            <p><strong>📅 Date Lock Information:</strong></p>
+            {% if letter.lock_date %}
+              <p><strong>Lock until:</strong> {{ letter.lock_date }}</p>
+            {% endif %}
+            {% if letter.unlock_date %}
+              <p><strong>Lock after:</strong> {{ letter.unlock_date }}</p>
+            {% endif %}
+            <p id="date-status-{{ letter.id }}" style="color: #856404; font-style: italic;">Checking date status...</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="letter-actions">
+      {% if not letter.is_locked %}
+        <button class="action-btn" onclick="showLockForm()">🔒 Lock Letter</button>
+      {% else %}
+        <button class="action-btn" onclick="showUnlockPermanentForm()">🔓 Unlock Permanently</button>
+      {% endif %}
+      <button class="action-btn danger" onclick="deleteLetter()">🗑️ Delete Letter</button>
+    </div>
+    
+    <div id="lockForm" class="lock-form" style="display: none;">
+      <h3>🔒 Lock Letter</h3>
+      <p>Set a password to lock this letter:</p>
+      <div class="form-group">
+        <label for="lockPassword">Password:</label>
+        <input type="password" id="lockPassword" placeholder="Enter password">
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password">
+      </div>
+      <button class="action-btn" onclick="lockLetter()">Lock Letter</button>
+      <button class="action-btn" onclick="hideLockForm()" style="background: #6c757d;">Cancel</button>
+      <div id="lockMessage" style="margin-top: 10px;"></div>
+    </div>
+    
+    <div id="unlockPermanentForm" class="unlock-form" style="display: none;">
+      <h3>🔓 Unlock Permanently</h3>
+      <p>This will remove the password and make the letter permanently unlocked.</p>
+      <button class="action-btn" onclick="unlockPermanently()">Unlock Permanently</button>
+      <button class="action-btn" onclick="hideUnlockPermanentForm()" style="background: #6c757d;">Cancel</button>
+      <div id="unlockPermanentMessage" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const letterId = '{{ letter.id }}';
+    
+    // Check date lock status on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      checkDateLockStatus(letterId);
+    });
+    
+    function checkDateLockStatus(letterId) {
+      fetch(`/api/letter/${letterId}/date-status`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.error) {
+            console.error('Error checking date lock status:', data.error);
+            return;
+          }
+          
+          // Update UI based on date lock status
+          const statusElement = document.getElementById(`date-status-${letterId}`);
+          if (statusElement) {
+            if (data.is_locked) {
+              statusElement.innerHTML = `
+                <span style="color: #dc3545; font-weight: bold;">🔒 Date Locked</span>
+                <br><small style="color: #6a5d4d;">${data.lock_reason || 'Locked by date'}</small>
+              `;
+            } else {
+              statusElement.innerHTML = `
+                <span style="color: #28a745; font-weight: bold;">🔓 Unlocked</span>
+                <br><small style="color: #6a5d4d;">${data.lock_reason || 'Available'}</small>
+              `;
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error checking date lock status:', error);
+        });
+    }
+    
+    function goBack() {
+      if (document.referrer) {
+        window.history.back();
+      } else {
+        window.location.href = '/';
+      }
+    }
+    
+    function unlockLetter() {
+      const password = document.getElementById('unlockPassword').value;
+      const messageDiv = document.getElementById('unlockMessage');
+      
+      if (!password) {
+        messageDiv.innerHTML = '<p style="color: red;">Please enter a password.</p>';
+        return;
+      }
+      
+      fetch('/unlock_letter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          letter_id: letterId,
+          password: password
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          messageDiv.innerHTML = '<p style="color: green;">Letter unlocked successfully!</p>';
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        } else {
+          messageDiv.innerHTML = `<p style="color: red;">${data.message}</p>`;
+        }
+      })
+      .catch(error => {
+        messageDiv.innerHTML = '<p style="color: red;">Error unlocking letter.</p>';
+      });
+    }
+    
+    function showLockForm() {
+      document.getElementById('lockForm').style.display = 'block';
+    }
+    
+    function hideLockForm() {
+      document.getElementById('lockForm').style.display = 'none';
+      document.getElementById('lockPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+      document.getElementById('lockMessage').innerHTML = '';
+    }
+    
+    function lockLetter() {
+      const password = document.getElementById('lockPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const messageDiv = document.getElementById('lockMessage');
+      
+      if (!password || !confirmPassword) {
+        messageDiv.innerHTML = '<p style="color: red;">Please fill in all fields.</p>';
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        messageDiv.innerHTML = '<p style="color: red;">Passwords do not match.</p>';
+        return;
+      }
+      
+      fetch('/lock_letter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          letter_id: letterId,
+          password: password
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          messageDiv.innerHTML = '<p style="color: green;">Letter locked successfully!</p>';
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        } else {
+          messageDiv.innerHTML = `<p style="color: red;">${data.message}</p>`;
+        }
+      })
+      .catch(error => {
+        messageDiv.innerHTML = '<p style="color: red;">Error locking letter.</p>';
+      });
+    }
+    
+    function showUnlockPermanentForm() {
+      document.getElementById('unlockPermanentForm').style.display = 'block';
+    }
+    
+    function hideUnlockPermanentForm() {
+      document.getElementById('unlockPermanentForm').style.display = 'none';
+      document.getElementById('unlockPermanentMessage').innerHTML = '';
+    }
+    
+    function unlockPermanently() {
+      const messageDiv = document.getElementById('unlockPermanentMessage');
+      
+      fetch('/unlock_permanently', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          letter_id: letterId
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          messageDiv.innerHTML = '<p style="color: green;">Letter unlocked permanently!</p>';
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        } else {
+          messageDiv.innerHTML = `<p style="color: red;">${data.message}</p>`;
+        }
+      })
+      .catch(error => {
+        messageDiv.innerHTML = '<p style="color: red;">Error unlocking letter.</p>';
+      });
+    }
+    
+    function deleteLetter() {
+      if (confirm('Are you sure you want to delete this letter? This action cannot be undone.')) {
+        // Implement delete functionality
+        alert('Delete functionality will be implemented in the next version.');
+      }
+    }
+  </script>
+</body>
+</html>

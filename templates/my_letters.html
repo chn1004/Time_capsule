@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Letters - Time Capsule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📜 My Letters</h1>
+      <p>Your personal time capsule collection</p>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <a href="/" class="action-btn">← Back to Home</a>
+      <button onclick="location.reload()" class="action-btn">🔄 Refresh</button>
+    </div>
+    
+    {% if letters %}
+      <div class="letters-container">
+        {% for letter in letters %}
+          <div class="letter-item">
+            <div class="letter-meta">
+              <strong>{{ letter.title or 'Untitled Letter' }}</strong> | 
+              Created: {{ letter.created_at[:19].replace('T', ' ') }} | 
+              Views: {{ letter.views or 0 }} | 
+              Likes: {{ letter.likes or 0 }}
+              {% if letter.is_locked %}
+                | 🔒 Locked
+                {% if letter.lock_date or letter.unlock_date %}
+                  <span style="color: #ffc107; font-weight: bold;">(Date-based)</span>
+                {% endif %}
+              {% endif %}
+            </div>
+            
+            <div class="letter-content">
+              {{ letter.message[:200] }}{% if letter.message|length > 200 %}...{% endif %}
+            </div>
+            
+            {% if letter.file_metadata %}
+              <div class="letter-attachment">
+                <p><strong>📎 Attachment:</strong> {{ letter.file_metadata.original_filename }}</p>
+                {% if letter.file_url %}
+                  <a href="{{ letter.file_url }}" target="_blank" class="action-btn">View File</a>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            {% if letter.tags %}
+              <div style="margin-top: 10px;">
+                <strong>Tags:</strong> 
+                {% for tag in letter.tags %}
+                  <span style="background: #f0f0f0; padding: 2px 6px; border-radius: 3px; margin: 2px; font-size: 0.8rem;">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            
+            {% if letter.lock_date or letter.unlock_date %}
+              <div id="date-status-{{ letter.id }}" class="date-lock-info">
+                <strong>📅 Date Lock Information:</strong><br>
+                {% if letter.lock_date %}
+                  <strong>Lock until:</strong> {{ letter.lock_date }}<br>
+                {% endif %}
+                {% if letter.unlock_date %}
+                  <strong>Lock after:</strong> {{ letter.unlock_date }}<br>
+                {% endif %}
+                <span style="color: #856404; font-style: italic;">Checking date status...</span>
+              </div>
+            {% endif %}
+            
+            <div style="margin-top: 15px;">
+              <button onclick="viewLetter('{{ letter.id }}')" class="action-btn">👁️ View Full Letter</button>
+              {% if letter.is_public %}
+                <span style="color: #28a745; font-weight: bold;">🌍 Public</span>
+              {% else %}
+                <span style="color: #6c757d; font-weight: bold;">🔒 Private</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="letter">
+        <h2>📝 No Letters Yet</h2>
+        <p>You haven't created any letters yet. Start your time capsule journey by writing your first letter!</p>
+        <a href="/" class="action-btn">✍️ Write Your First Letter</a>
+      </div>
+    {% endif %}
+  </div>
+  
+  <script>
+    // Check date lock status for all letters
+    document.addEventListener('DOMContentLoaded', function() {
+      {% for letter in letters %}
+        {% if letter.lock_date or letter.unlock_date %}
+          checkDateLockStatus('{{ letter.id }}');
+        {% endif %}
+      {% endfor %}
+    });
+    
+    function checkDateLockStatus(letterId) {
+      fetch(`/api/letter/${letterId}/date-status`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.error) {
+            console.error('Error checking date lock status:', data.error);
+            return;
+          }
+          
+          const statusElement = document.getElementById(`date-status-${letterId}`);
+          if (statusElement) {
+            if (data.is_locked) {
+              statusElement.innerHTML = `
+                <strong>📅 Date Lock Information:</strong><br>
+                <span style="color: #dc3545; font-weight: bold;">🔒 Date Locked</span><br>
+                <small style="color: #6a5d4d;">${data.lock_reason || 'Locked by date'}</small>
+              `;
+            } else {
+              statusElement.innerHTML = `
+                <strong>📅 Date Lock Information:</strong><br>
+                <span style="color: #28a745; font-weight: bold;">🔓 Unlocked</span><br>
+                <small style="color: #6a5d4d;">${data.lock_reason || 'Available'}</small>
+              `;
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error checking date lock status:', error);
+        });
+    }
+    
+    function viewLetter(letterId) {
+      // For now, just show an alert. In a full implementation, you'd navigate to a letter view page
+      alert(`Viewing letter: ${letterId}\n\nIn a full implementation, this would open the letter in a detailed view.`);
+    }
+  </script>
+</body>
+</html>

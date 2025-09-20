@@ -1,0 +1,182 @@
+{
+  "users": {
+    "9aae5301-44c0-44ac-8c60-c83890cd8959": {
+      "id": "9aae5301-44c0-44ac-8c60-c83890cd8959",
+      "created_at": "2025-09-20T03:46:22.697206",
+      "folders": [
+        "cb1e11b1-ede3-4400-82d9-7448fa5b8075"
+      ],
+      "total_letters": 0
+    },
+    "4f5e730d-b948-4f83-8852-62270efea87a": {
+      "id": "4f5e730d-b948-4f83-8852-62270efea87a",
+      "created_at": "2025-09-20T03:46:57.110781",
+      "folders": [
+        "3b2ed602-06d0-4d6d-b50c-9e58e3693a21"
+      ],
+      "total_letters": 0
+    },
+    "26f7e20e-103a-4a9b-811f-5322caba7ff0": {
+      "id": "26f7e20e-103a-4a9b-811f-5322caba7ff0",
+      "created_at": "2025-09-20T03:46:59.176760",
+      "folders": [
+        "80096841-cf90-4aef-ac35-7647def1045e"
+      ],
+      "total_letters": 0
+    }
+  },
+  "folders": {
+    "cb1e11b1-ede3-4400-82d9-7448fa5b8075": {
+      "id": "cb1e11b1-ede3-4400-82d9-7448fa5b8075",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "9aae5301-44c0-44ac-8c60-c83890cd8959",
+      "created_at": "2025-09-20T03:46:22.697982",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "3b2ed602-06d0-4d6d-b50c-9e58e3693a21": {
+      "id": "3b2ed602-06d0-4d6d-b50c-9e58e3693a21",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "4f5e730d-b948-4f83-8852-62270efea87a",
+      "created_at": "2025-09-20T03:46:57.116302",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "80096841-cf90-4aef-ac35-7647def1045e": {
+      "id": "80096841-cf90-4aef-ac35-7647def1045e",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "26f7e20e-103a-4a9b-811f-5322caba7ff0",
+      "created_at": "2025-09-20T03:46:59.180293",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "7ca828ac-6d14-4f05-a5dc-192538e0fd1c": {
+      "id": "7ca828ac-6d14-4f05-a5dc-192538e0fd1c",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "e7fcf8f2-aecc-4cc2-818f-5b6efe65d015",
+      "created_at": "2025-09-20T03:52:07.079430",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "02b439bf-b234-41fd-b887-26cf5024590e": {
+      "id": "02b439bf-b234-41fd-b887-26cf5024590e",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "55707d69-5057-4f0c-a5ac-580e65c94873",
+      "created_at": "2025-09-20T03:52:09.141581",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "1a25481a-9b8f-4989-b9d1-33b38191890b": {
+      "id": "1a25481a-9b8f-4989-b9d1-33b38191890b",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "53a79d5d-53f5-463e-bd45-f92b2553c5cb",
+      "created_at": "2025-09-20T03:52:11.197907",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "8456391b-ecb9-481a-946d-935709e0249a": {
+      "id": "8456391b-ecb9-481a-946d-935709e0249a",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "59bf08df-3040-4583-9a0a-f7f380296854",
+      "created_at": "2025-09-20T04:33:13.789316",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "93aedbe3-27b2-4bd4-beeb-b45d22222801": {
+      "id": "93aedbe3-27b2-4bd4-beeb-b45d22222801",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "49b9fbf3-3261-497a-948e-52e1b1251201",
+      "created_at": "2025-09-20T04:33:33.414538",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "770c24d1-d117-4832-8b50-aa01b6a1a4c6": {
+      "id": "770c24d1-d117-4832-8b50-aa01b6a1a4c6",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "82cc5298-54a9-405c-9b84-5c52f094ca07",
+      "created_at": "2025-09-20T04:33:35.469100",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "f83fbd00-2ba4-456e-8c3d-6951f38b5fbd": {
+      "id": "f83fbd00-2ba4-456e-8c3d-6951f38b5fbd",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "46171a05-1033-4010-85d8-a9a2c2674dc0",
+      "created_at": "2025-09-20T04:33:37.506809",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "5f8abc54-5691-40b9-8072-81ae0791f2cc": {
+      "id": "5f8abc54-5691-40b9-8072-81ae0791f2cc",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "96e33855-b858-441e-b226-2f5e66d9d5e8",
+      "created_at": "2025-09-20T04:33:39.560967",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    },
+    "d381fa51-77fb-450c-979f-8c851eaee3b0": {
+      "id": "d381fa51-77fb-450c-979f-8c851eaee3b0",
+      "name": "My Letters",
+      "description": "Default folder for your letters",
+      "user_id": "a26fd9ec-7e3a-4e39-b399-9535f7034ef4",
+      "created_at": "2025-09-20T04:33:41.599375",
+      "letters": [],
+      "is_locked": false,
+      "password": null
+    }
+  },
+  "letters": {
+    "607401a9-60de-4e39-b3bf-a63126268025": {
+      "id": "607401a9-60de-4e39-b3bf-a63126268025",
+      "user_id": "49b9fbf3-3261-497a-948e-52e1b1251201",
+      "message": "This is a test letter that should be locked until tomorrow.",
+      "file_metadata": null,
+      "folder_id": "",
+      "created_at": "2025-09-20T04:33:33.429654",
+      "views": 0,
+      "likes": 0,
+      "status": "active",
+      "is_locked": false,
+      "password": null,
+      "unlock_attempts": 0,
+      "last_unlock_attempt": null
+    },
+    "d5ac36d7-3831-4b61-9a06-ab4aa79f22cb": {
+      "id": "d5ac36d7-3831-4b61-9a06-ab4aa79f22cb",
+      "user_id": "46171a05-1033-4010-85d8-a9a2c2674dc0",
+      "message": "This letter should be locked because unlock date has passed.",
+      "file_metadata": null,
+      "folder_id": "",
+      "created_at": "2025-09-20T04:33:37.512756",
+      "views": 0,
+      "likes": 0,
+      "status": "active",
+      "is_locked": false,
+      "password": null,
+      "unlock_attempts": 0,
+      "last_unlock_attempt": null
+    }
+  }
+}

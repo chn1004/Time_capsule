@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Time Capsule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Analytics</h1>
+      <p>Your Time Capsule statistics and insights</p>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <a href="/" class="action-btn">← Back to Home</a>
+      <button onclick="location.reload()" class="action-btn">🔄 Refresh</button>
+    </div>
+    
+    <div class="analytics-grid">
+      <div class="analytics-card">
+        <h3>📝 Total Letters</h3>
+        <div class="number">{{ analytics.total_letters }}</div>
+        <p>All letters in the system</p>
+      </div>
+      
+      <div class="analytics-card">
+        <h3>👥 Total Users</h3>
+        <div class="number">{{ analytics.total_users }}</div>
+        <p>Registered users</p>
+      </div>
+      
+      {% if analytics.user_stats %}
+        <div class="analytics-card">
+          <h3>📜 Your Letters</h3>
+          <div class="number">{{ analytics.user_stats.total_letters }}</div>
+          <p>Letters you've created</p>
+        </div>
+        
+        <div class="analytics-card">
+          <h3>👁️ Total Views</h3>
+          <div class="number">{{ analytics.user_stats.total_views }}</div>
+          <p>Views on your letters</p>
+        </div>
+        
+        <div class="analytics-card">
+          <h3>❤️ Total Likes</h3>
+          <div class="number">{{ analytics.user_stats.total_likes }}</div>
+          <p>Likes on your letters</p>
+        </div>
+        
+        <div class="analytics-card">
+          <h3>🔒 Locked Letters</h3>
+          <div class="number">{{ analytics.user_stats.locked_letters }}</div>
+          <p>Your locked letters</p>
+        </div>
+        
+        <div class="analytics-card">
+          <h3>🌍 Public Letters</h3>
+          <div class="number">{{ analytics.user_stats.public_letters }}</div>
+          <p>Your public letters</p>
+        </div>
+      {% endif %}
+    </div>
+    
+    {% if analytics.user_stats %}
+      <div class="letter" style="margin-top: 30px;">
+        <h2>📈 Your Statistics</h2>
+        <p><strong>Average views per letter:</strong> 
+          {% if analytics.user_stats.total_letters > 0 %}
+            {{ "%.1f"|format(analytics.user_stats.total_views / analytics.user_stats.total_letters) }}
+          {% else %}
+            0
+          {% endif %}
+        </p>
+        <p><strong>Average likes per letter:</strong> 
+          {% if analytics.user_stats.total_letters > 0 %}
+            {{ "%.1f"|format(analytics.user_stats.total_likes / analytics.user_stats.total_letters) }}
+          {% else %}
+            0
+          {% endif %}
+        </p>
+        <p><strong>Public vs Private ratio:</strong> 
+          {% if analytics.user_stats.total_letters > 0 %}
+            {{ "%.1f"|format((analytics.user_stats.public_letters / analytics.user_stats.total_letters) * 100) }}% public
+          {% else %}
+            N/A
+          {% endif %}
+        </p>
+      </div>
+    {% endif %}
+    
+    <div class="letter" style="margin-top: 30px;">
+      <h2>🎯 Tips for Better Engagement</h2>
+      <ul>
+        <li><strong>Use descriptive titles:</strong> Help others find your letters</li>
+        <li><strong>Add tags:</strong> Make your letters discoverable</li>
+        <li><strong>Share publicly:</strong> Let others discover your letters randomly</li>
+        <li><strong>Include attachments:</strong> Images and files make letters more interesting</li>
+        <li><strong>Use date locks:</strong> Create anticipation with future unlock dates</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

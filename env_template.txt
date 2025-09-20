@@ -1,0 +1,15 @@
+# Firebase Configuration Template
+# Copy this content to a file named .env and fill in your Firebase project details
+
+# Your Firebase Project ID (found in Firebase Console > Project Settings)
+FIREBASE_PROJECT_ID=your-project-id-here
+
+# Your Firebase Storage Bucket (usually project-id.appspot.com)
+FIREBASE_STORAGE_BUCKET=your-project-id-here.appspot.com
+
+# Your Firebase Database URL (for Realtime Database, optional)
+FIREBASE_DATABASE_URL=https://your-project-id-here.firebaseio.com
+
+# Flask Configuration
+FLASK_SECRET_KEY=your-secret-key-change-in-production
+FLASK_ENV=development
